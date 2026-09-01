@@ -52,6 +52,8 @@ function formatPhone(value: string) {
   return `${digits.slice(0, 2)} ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
+type FieldKey = "nome" | "sobrenome" | "telefone" | "email" | "origem";
+
 function LeadForm({ onDone }: { onDone: () => void }) {
   const navigate = useNavigate();
   const [values, setValues] = useState({
@@ -61,19 +63,19 @@ function LeadForm({ onDone }: { onDone: () => void }) {
     email: "",
     origem: "",
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
-  const set = (key: string, value: string) =>
+  const set = (key: FieldKey, value: string) =>
     setValues((v) => ({ ...v, [key]: value }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = leadSchema.safeParse(values);
     if (!parsed.success) {
-      const next: Record<string, string> = {};
+      const next: Partial<Record<FieldKey, string>> = {};
       for (const issue of parsed.error.issues) {
-        next[String(issue.path[0])] = issue.message;
+        next[issue.path[0] as FieldKey] = issue.message;
       }
       setErrors(next);
       return;
