@@ -17,8 +17,10 @@ import {
   Zap,
   FolderKanban,
   ChevronDown,
+  PlayCircle,
 } from "lucide-react";
 import { Reveal } from "@/hooks/use-reveal";
+import { CTAProvider, useCTA } from "@/components/cta-dialogs";
 import logoWhite from "@/assets/logo-white.svg.asset.json";
 import dashboardHome from "@/assets/dashboard-home.png.asset.json";
 import dashboardDenuncias from "@/assets/dashboard-denuncias.png.asset.json";
@@ -56,18 +58,35 @@ function CTAButton({
   children: React.ReactNode;
   className?: string;
 }) {
+  const { openForm } = useCTA();
   return (
-    <a
-      href="#cta-final"
+    <button
+      type="button"
+      onClick={openForm}
       className={`btn-glow group inline-flex items-center justify-center gap-2.5 rounded-xl bg-primary px-8 py-4 text-sm font-semibold tracking-wide text-primary-foreground uppercase ${className}`}
     >
       {children}
       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-    </a>
+    </button>
+  );
+}
+
+function DemoButton({ className = "" }: { className?: string }) {
+  const { openDemo } = useCTA();
+  return (
+    <button
+      type="button"
+      onClick={openDemo}
+      className={`group inline-flex items-center justify-center gap-2.5 rounded-xl border border-primary/40 bg-primary/10 px-8 py-4 text-sm font-semibold tracking-wide text-foreground uppercase transition-colors duration-300 hover:border-primary/70 hover:bg-primary/20 ${className}`}
+    >
+      <PlayCircle className="size-5 text-brand-glow transition-transform duration-300 group-hover:scale-110" />
+      ver demonstração
+    </button>
   );
 }
 
 function Navbar() {
+  const { openForm, openDemo } = useCTA();
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -88,12 +107,23 @@ function Navbar() {
             Depoimentos
           </a>
         </nav>
-        <a
-          href="#cta-final"
-          className="btn-glow rounded-lg bg-primary px-5 py-2.5 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
-        >
-          Criar meu canal
-        </a>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openDemo}
+            className="hidden items-center gap-2 rounded-lg border border-primary/40 px-4 py-2.5 text-xs font-semibold tracking-wide text-foreground uppercase transition-colors hover:bg-primary/15 sm:inline-flex"
+          >
+            <PlayCircle className="size-4 text-brand-glow" />
+            Ver demo
+          </button>
+          <button
+            type="button"
+            onClick={openForm}
+            className="btn-glow rounded-lg bg-primary px-5 py-2.5 text-xs font-semibold tracking-wide text-primary-foreground uppercase"
+          >
+            Criar meu canal
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -120,23 +150,24 @@ function Hero() {
         <Reveal delay={120}>
           <h1 className="mx-auto mt-7 max-w-4xl text-4xl leading-[1.15] font-bold tracking-tight sm:text-5xl lg:text-[3.6rem]">
             Gestor de RH: Tenha um{" "}
-            <span className="text-gradient">canal de denúncias anônimas</span> na
-            sua empresa conforme a Lei 14.457/22 pede!
+            <span className="text-gradient">canal de denúncias anônimas</span> na sua empresa
+            conforme a Lei 14.457/22 pede!
           </h1>
         </Reveal>
 
         <Reveal delay={240}>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Dê aos seus colaboradores um canal seguro para denunciar assédio,
-            fraude, irregularidades e desvios de conduta.
+            Dê aos seus colaboradores um canal seguro para denunciar assédio, fraude,
+            irregularidades e desvios de conduta.
           </p>
         </Reveal>
 
         <Reveal delay={360}>
           <div className="mt-10 flex flex-col items-center gap-5">
-            <CTAButton className="animate-glow-pulse">
-              criar meu canal de denúncias
-            </CTAButton>
+            <div className="flex flex-col items-center gap-4 sm:flex-row">
+              <CTAButton className="animate-glow-pulse">criar meu canal de denúncias</CTAButton>
+              <DemoButton />
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:text-sm">
               <span className="inline-flex items-center gap-2">
                 <Zap className="size-4 text-brand-glow" /> Ativação em poucos minutos
@@ -193,15 +224,14 @@ function Problem() {
             </Reveal>
             <Reveal delay={140}>
               <p className="mt-5 leading-relaxed text-muted-foreground">
-                Assédio, fraude, conflitos de interesse e outras irregularidades
-                podem estar acontecendo dentro da empresa!
+                Assédio, fraude, conflitos de interesse e outras irregularidades podem estar
+                acontecendo dentro da empresa!
               </p>
             </Reveal>
             <Reveal delay={260}>
               <p className="mt-5 leading-relaxed text-muted-foreground">
-                A Anonify cria um canal oficial e exclusivo para que essas
-                situações possam ser relatadas com segurança e anonimato na sua
-                empresa.
+                A Anonify cria um canal oficial e exclusivo para que essas situações possam ser
+                relatadas com segurança e anonimato na sua empresa.
               </p>
             </Reveal>
             <Reveal delay={380}>
@@ -218,9 +248,7 @@ function Problem() {
                   <Quote className="size-5" />
                 </div>
                 <div>
-                  <p className="text-lg font-semibold">
-                    “Para quem eu vou denunciar?”
-                  </p>
+                  <p className="text-lg font-semibold">“Para quem eu vou denunciar?”</p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Sem um canal definido, o colaborador não sabe a quem recorrer.
                   </p>
@@ -303,9 +331,8 @@ function Platform() {
             O que é a <span className="text-gradient">Anonify?</span>
           </h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Uma plataforma que permite criar um canal corporativo próprio para
-            receber, organizar, acompanhar e gerenciar denúncias corporativas em
-            um único ambiente.
+            Uma plataforma que permite criar um canal corporativo próprio para receber, organizar,
+            acompanhar e gerenciar denúncias corporativas em um único ambiente.
           </p>
         </Reveal>
 
@@ -324,9 +351,7 @@ function Platform() {
 
         <div className="mt-20">
           <Reveal>
-            <h3 className="text-center text-xl font-semibold text-foreground">
-              Funciona assim:
-            </h3>
+            <h3 className="text-center text-xl font-semibold text-foreground">Funciona assim:</h3>
           </Reveal>
 
           <div className="relative mt-12">
@@ -343,9 +368,7 @@ function Platform() {
                         {i + 1}
                       </span>
                     </div>
-                    <h4 className="mt-5 text-sm leading-snug font-semibold">
-                      {step.title}
-                    </h4>
+                    <h4 className="mt-5 text-sm leading-snug font-semibold">{step.title}</h4>
                     <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
                       {step.text}
                     </p>
@@ -414,8 +437,8 @@ function Benefits() {
             Por que usar a Anonify?
           </span>
           <h2 className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl">
-            Com a Anonify, sua empresa estrutura o recebimento e a gestão de
-            denúncias em um <span className="text-gradient">ambiente próprio.</span>
+            Com a Anonify, sua empresa estrutura o recebimento e a gestão de denúncias em um{" "}
+            <span className="text-gradient">ambiente próprio.</span>
           </h2>
         </Reveal>
 
@@ -427,9 +450,7 @@ function Benefits() {
                   <b.icon className="size-6" />
                 </div>
                 <h3 className="mt-5 text-sm font-bold tracking-wider">{b.title}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                  {b.text}
-                </p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">{b.text}</p>
               </div>
             </Reveal>
           ))}
@@ -523,9 +544,12 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={420}>
           <div className="mt-10">
-            <CTAButton className="animate-glow-pulse px-10 py-5 text-base">
-              CRIAR MEU CANAL DE DENÚNCIAS
-            </CTAButton>
+            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <CTAButton className="animate-glow-pulse px-10 py-5 text-base">
+                CRIAR MEU CANAL DE DENÚNCIAS
+              </CTAButton>
+              <DemoButton className="px-10 py-5 text-base" />
+            </div>
           </div>
         </Reveal>
       </div>
@@ -539,8 +563,7 @@ function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
         <img src={logoWhite.url} alt="Anonify" className="h-6 w-auto" />
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} Anonify. Canal de denúncias anônimas para
-          empresas.
+          © {new Date().getFullYear()} Anonify. Canal de denúncias anônimas para empresas.
         </p>
       </div>
     </footer>
@@ -549,17 +572,19 @@ function Footer() {
 
 function LandingPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main>
-        <Hero />
-        <Problem />
-        <Platform />
-        <Benefits />
-        <SocialProof />
-        <FinalCTA />
-      </main>
-      <Footer />
-    </div>
+    <CTAProvider>
+      <div className="min-h-screen bg-background text-foreground">
+        <Navbar />
+        <main>
+          <Hero />
+          <Problem />
+          <Platform />
+          <Benefits />
+          <SocialProof />
+          <FinalCTA />
+        </main>
+        <Footer />
+      </div>
+    </CTAProvider>
   );
 }

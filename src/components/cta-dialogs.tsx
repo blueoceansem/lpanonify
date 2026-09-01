@@ -1,7 +1,13 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import demoVideo from "@/assets/demo-anonify.mp4.asset.json";
 
 type CTAContextValue = {
@@ -20,27 +26,12 @@ export function useCTA() {
 const leadSchema = z.object({
   nome: z.string().trim().min(1, "Informe seu nome").max(80),
   sobrenome: z.string().trim().min(1, "Informe seu sobrenome").max(80),
-  telefone: z
-    .string()
-    .trim()
-    .min(10, "Informe um telefone válido")
-    .max(20, "Telefone muito longo"),
-  email: z
-    .string()
-    .trim()
-    .email("Informe um e-mail válido")
-    .max(255),
+  telefone: z.string().trim().min(10, "Informe um telefone válido").max(20, "Telefone muito longo"),
+  email: z.string().trim().email("Informe um e-mail válido").max(255),
   origem: z.string().trim().min(1, "Selecione uma opção"),
 });
 
-const origens = [
-  "Google",
-  "Instagram",
-  "LinkedIn",
-  "Indicação",
-  "YouTube",
-  "Outro",
-];
+const origens = ["Google", "Instagram", "LinkedIn", "Indicação", "YouTube", "Outro"];
 
 const fieldClass =
   "w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary/70 focus:ring-2 focus:ring-primary/25";
@@ -66,8 +57,7 @@ function LeadForm({ onDone }: { onDone: () => void }) {
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [submitting, setSubmitting] = useState(false);
 
-  const set = (key: FieldKey, value: string) =>
-    setValues((v) => ({ ...v, [key]: value }));
+  const set = (key: FieldKey, value: string) => setValues((v) => ({ ...v, [key]: value }));
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,9 +94,7 @@ function LeadForm({ onDone }: { onDone: () => void }) {
           value={values.sobrenome}
           onChange={(e) => set("sobrenome", e.target.value)}
         />
-        {errors.sobrenome && (
-          <p className="mt-1.5 text-xs text-destructive">{errors.sobrenome}</p>
-        )}
+        {errors.sobrenome && <p className="mt-1.5 text-xs text-destructive">{errors.sobrenome}</p>}
       </div>
       <div>
         <div className="flex items-center gap-2 rounded-xl border border-border bg-surface/60 px-4 py-3 transition-colors focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/25">
@@ -120,9 +108,7 @@ function LeadForm({ onDone }: { onDone: () => void }) {
             onChange={(e) => set("telefone", formatPhone(e.target.value))}
           />
         </div>
-        {errors.telefone && (
-          <p className="mt-1.5 text-xs text-destructive">{errors.telefone}</p>
-        )}
+        {errors.telefone && <p className="mt-1.5 text-xs text-destructive">{errors.telefone}</p>}
       </div>
       <div>
         <input
@@ -192,13 +178,7 @@ export function CTAProvider({ children }: { children: ReactNode }) {
           </DialogHeader>
           <div className="overflow-hidden rounded-xl bg-black">
             {demoOpen && (
-              <video
-                src={demoVideo.url}
-                className="h-auto w-full"
-                controls
-                autoPlay
-                playsInline
-              />
+              <video src={demoVideo.url} className="h-auto w-full" controls autoPlay playsInline />
             )}
           </div>
         </DialogContent>
