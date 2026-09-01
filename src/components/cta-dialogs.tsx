@@ -31,7 +31,14 @@ const leadSchema = z.object({
   origem: z.string().trim().min(1, "Selecione uma opção"),
 });
 
-const origens = ["Google", "Instagram", "LinkedIn", "Indicação", "YouTube", "Outro"];
+const origens = [
+  "Google",
+  "Instagram/Facebook",
+  "LinkedIn",
+  "Indicação de amigo/empresa",
+  "Comercial Anonify",
+  "RH Summit 2026",
+];
 
 const fieldClass =
   "w-full rounded-xl border border-border bg-surface/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors focus:border-primary/70 focus:ring-2 focus:ring-primary/25";
