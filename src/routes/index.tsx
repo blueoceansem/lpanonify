@@ -208,7 +208,7 @@ function Hero() {
 
 function Problem() {
   return (
-    <section id="problema" className="relative py-24">
+    <section id="problema" className="relative overflow-hidden py-24">
       <div className="glow-orb left-[-160px] top-1/3 size-[420px] bg-primary/12" />
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-14 lg:grid-cols-2">
@@ -320,7 +320,7 @@ const steps = [
 
 function Platform() {
   return (
-    <section id="plataforma" className="relative py-24">
+    <section id="plataforma" className="relative overflow-hidden py-24">
       <div className="glow-orb right-[-140px] top-24 size-[400px] bg-primary/12" />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -429,7 +429,7 @@ const benefits = [
 
 function Benefits() {
   return (
-    <section id="beneficios" className="relative py-24">
+    <section id="beneficios" className="relative overflow-hidden py-24">
       <div className="glow-orb left-1/2 top-0 size-[500px] -translate-x-1/2 bg-primary/10" />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
@@ -483,7 +483,7 @@ const testimonials = [
 
 function SocialProof() {
   return (
-    <section id="depoimentos" className="relative py-24">
+    <section id="depoimentos" className="relative overflow-hidden py-24">
       <div className="glow-orb right-[-120px] bottom-0 size-[380px] bg-brand-glow/10" />
       <div className="relative mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-3xl text-center">
