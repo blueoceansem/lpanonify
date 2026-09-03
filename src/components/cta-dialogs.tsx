@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { submitLead } from "@/lib/leads.functions";
+import { leadSchema, submitLead } from "@/lib/leads.functions";
 import demoVideo from "@/assets/demo-anonify.mp4.asset.json";
 
 type CTAContextValue = {
@@ -24,14 +23,6 @@ export function useCTA() {
   if (!ctx) throw new Error("useCTA must be used within CTAProvider");
   return ctx;
 }
-
-const leadSchema = z.object({
-  nome: z.string().trim().min(1, "Informe seu nome").max(80),
-  sobrenome: z.string().trim().min(1, "Informe seu sobrenome").max(80),
-  telefone: z.string().trim().min(10, "Informe um telefone válido").max(20, "Telefone muito longo"),
-  email: z.string().trim().email("Informe um e-mail válido").max(255),
-  origem: z.string().trim().min(1, "Selecione uma opção"),
-});
 
 const origens = [
   "Google",
