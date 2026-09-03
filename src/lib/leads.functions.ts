@@ -30,18 +30,27 @@ export const submitLead = createServerFn({ method: "POST" })
     const query = new URLSearchParams(payload).toString();
 
     try {
-      const response = await fetch(`${WEBHOOK_URL}?${query}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+      let lastError: Error | null = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const response = await fetch(`${WEBHOOK_URL}?${query}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
 
-      if (!response.ok) {
-        const body = await response.text().catch(() => "unknown");
-        throw new Error(`Webhook respondeu ${response.status}: ${body}`);
+          if (response.ok) return { success: true };
+
+          const body = await response.text().catch(() => "unknown");
+          lastError = new Error(`Webhook respondeu ${response.status}: ${body}`);
+          // 410 = cenario do Make desligado; nao adianta tentar de novo
+          if (response.status === 410) break;
+        } catch (error) {
+          lastError = error instanceof Error ? error : new Error(String(error));
+        }
+        await new Promise((resolve) => setTimeout(resolve, 800 * (attempt + 1)));
       }
-
-      return { success: true };
+      throw lastError ?? new Error("Webhook indisponível");
     } catch (error) {
       console.error("Erro ao enviar lead para webhook:", error);
       throw new Error("Não foi possível enviar seus dados. Tente novamente em instantes.");
