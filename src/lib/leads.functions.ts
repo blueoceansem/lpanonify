@@ -25,8 +25,12 @@ export const submitLead = createServerFn({ method: "POST" })
       data_envio: new Date().toISOString(),
     };
 
+    // Envia os campos tambem na query string: assim o Make identifica cada
+    // campo separadamente mesmo se o cenario nao estiver lendo o corpo JSON.
+    const query = new URLSearchParams(payload).toString();
+
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      const response = await fetch(`${WEBHOOK_URL}?${query}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
