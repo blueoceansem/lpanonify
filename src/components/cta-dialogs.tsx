@@ -78,7 +78,9 @@ function LeadForm({ onDone }: { onDone: () => void }) {
     setSubmitting(true);
 
     try {
-      await submitLeadServerFn({ data: parsed.data });
+      await submitLeadServerFn({
+        data: { ...parsed.data, telefone: `+55 ${parsed.data.telefone}` },
+      });
       onDone();
       navigate({ to: "/obrigado" });
     } catch (error) {
