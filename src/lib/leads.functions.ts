@@ -1,0 +1,45 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+export const leadSchema = z.object({
+  nome: z.string().trim().min(1, "Informe seu nome").max(80),
+  sobrenome: z.string().trim().min(1, "Informe seu sobrenome").max(80),
+  telefone: z.string().trim().min(10, "Informe um telefone válido").max(20, "Telefone muito longo"),
+  email: z.string().trim().email("Informe um e-mail válido").max(255),
+  origem: z.string().trim().min(1, "Selecione uma opção"),
+});
+
+export type LeadData = z.infer<typeof leadSchema>;
+
+const WEBHOOK_URL = "https://hook.us1.make.com/wd4h41s9arw9odciq3gcyo9geked1ml6";
+
+export const submitLead = createServerFn({ method: "POST" })
+  .validator((data) => leadSchema.parse(data))
+  .handler(async ({ data }) => {
+    const payload = {
+      nome: data.nome,
+      sobrenome: data.sobrenome,
+      telefone: data.telefone,
+      email: data.email,
+      origem: data.origem,
+      data_envio: new Date().toISOString(),
+    };
+
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        const body = await response.text().catch(() => "unknown");
+        throw new Error(`Webhook respondeu ${response.status}: ${body}`);
+      }
+
+      return { success: true };
+    } catch (error) {
+      console.error("Erro ao enviar lead para webhook:", error);
+      throw new Error("Não foi possível enviar seus dados. Tente novamente em instantes.");
+    }
+  });

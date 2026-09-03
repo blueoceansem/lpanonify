@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { z } from "zod";
+import { useServerFn } from "@tanstack/react-start";
 import {
   Dialog,
   DialogContent,
@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { leadSchema, submitLead } from "@/lib/leads.functions";
 import demoVideo from "@/assets/demo-anonify.mp4.asset.json";
 
 type CTAContextValue = {
@@ -22,14 +23,6 @@ export function useCTA() {
   if (!ctx) throw new Error("useCTA must be used within CTAProvider");
   return ctx;
 }
-
-const leadSchema = z.object({
-  nome: z.string().trim().min(1, "Informe seu nome").max(80),
-  sobrenome: z.string().trim().min(1, "Informe seu sobrenome").max(80),
-  telefone: z.string().trim().min(10, "Informe um telefone válido").max(20, "Telefone muito longo"),
-  email: z.string().trim().email("Informe um e-mail válido").max(255),
-  origem: z.string().trim().min(1, "Selecione uma opção"),
-});
 
 const origens = [
   "Google",
@@ -54,6 +47,7 @@ type FieldKey = "nome" | "sobrenome" | "telefone" | "email" | "origem";
 
 function LeadForm({ onDone }: { onDone: () => void }) {
   const navigate = useNavigate();
+  const submitLeadServerFn = useServerFn(submitLead);
   const [values, setValues] = useState({
     nome: "",
     sobrenome: "",
@@ -63,10 +57,11 @@ function LeadForm({ onDone }: { onDone: () => void }) {
   });
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const set = (key: FieldKey, value: string) => setValues((v) => ({ ...v, [key]: value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = leadSchema.safeParse(values);
     if (!parsed.success) {
@@ -75,12 +70,23 @@ function LeadForm({ onDone }: { onDone: () => void }) {
         next[issue.path[0] as FieldKey] = issue.message;
       }
       setErrors(next);
+      setFormError(null);
       return;
     }
     setErrors({});
+    setFormError(null);
     setSubmitting(true);
-    onDone();
-    navigate({ to: "/obrigado" });
+
+    try {
+      await submitLeadServerFn({ data: parsed.data });
+      onDone();
+      navigate({ to: "/obrigado" });
+    } catch (error) {
+      console.error(error);
+      setFormError("Não foi possível enviar seus dados. Tente novamente em instantes.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -142,6 +148,11 @@ function LeadForm({ onDone }: { onDone: () => void }) {
         </select>
         {errors.origem && <p className="mt-1.5 text-xs text-destructive">{errors.origem}</p>}
       </div>
+      {formError && (
+        <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive">
+          {formError}
+        </p>
+      )}
       <button
         type="submit"
         disabled={submitting}
