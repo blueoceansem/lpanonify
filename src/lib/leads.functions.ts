@@ -11,7 +11,7 @@ export const leadSchema = z.object({
 
 export type LeadData = z.infer<typeof leadSchema>;
 
-const WEBHOOK_URL = "https://hook.us1.make.com/wd4h41s9arw9odciq3gcyo9geked1ml6";
+const WEBHOOK_URL = "https://hook.us1.make.com/s4u7cfec97bfhgf0ua8vgwj5r5r9tva0";
 
 export const submitLead = createServerFn({ method: "POST" })
   .validator((data) => leadSchema.parse(data))
