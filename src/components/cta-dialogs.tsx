@@ -157,6 +157,11 @@ function LeadForm({ onDone }: { onDone: () => void }) {
         </select>
         {errors.origem && <p className="mt-1.5 text-xs text-destructive">{errors.origem}</p>}
       </div>
+      {formError && (
+        <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-xs text-destructive">
+          {formError}
+        </p>
+      )}
       <button
         type="submit"
         disabled={submitting}
