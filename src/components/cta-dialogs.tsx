@@ -56,6 +56,7 @@ type FieldKey = "nome" | "sobrenome" | "telefone" | "email" | "origem";
 
 function LeadForm({ onDone }: { onDone: () => void }) {
   const navigate = useNavigate();
+  const submitLeadServerFn = useServerFn(submitLead);
   const [values, setValues] = useState({
     nome: "",
     sobrenome: "",
@@ -65,10 +66,11 @@ function LeadForm({ onDone }: { onDone: () => void }) {
   });
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const set = (key: FieldKey, value: string) => setValues((v) => ({ ...v, [key]: value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const parsed = leadSchema.safeParse(values);
     if (!parsed.success) {
@@ -77,12 +79,23 @@ function LeadForm({ onDone }: { onDone: () => void }) {
         next[issue.path[0] as FieldKey] = issue.message;
       }
       setErrors(next);
+      setFormError(null);
       return;
     }
     setErrors({});
+    setFormError(null);
     setSubmitting(true);
-    onDone();
-    navigate({ to: "/obrigado" });
+
+    try {
+      await submitLeadServerFn({ data: parsed.data });
+      onDone();
+      navigate({ to: "/obrigado" });
+    } catch (error) {
+      console.error(error);
+      setFormError("Não foi possível enviar seus dados. Tente novamente em instantes.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
