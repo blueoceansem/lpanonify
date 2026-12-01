@@ -9,7 +9,6 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { leadSchema, submitLead } from "@/lib/leads.functions";
-import demoVideo from "@/assets/demo-anonify.mp4.asset.json";
 
 type CTAContextValue = {
   openForm: () => void;
@@ -191,14 +190,20 @@ export function CTAProvider({ children }: { children: ReactNode }) {
       </Dialog>
 
       <Dialog open={demoOpen} onOpenChange={setDemoOpen}>
-        <DialogContent className="max-w-4xl border-border/70 bg-surface/95 p-3 backdrop-blur-xl sm:p-4">
+        <DialogContent className="max-w-4xl border-border/70 bg-surface/95 p-3 pt-10 backdrop-blur-xl sm:p-4 sm:pt-10">
           <DialogHeader className="sr-only">
-            <DialogTitle>Vídeo de demonstração da Anonify</DialogTitle>
-            <DialogDescription>Demonstração da plataforma Anonify</DialogDescription>
+            <DialogTitle>Vídeo de apresentação da Anonify</DialogTitle>
+            <DialogDescription>Conheça a plataforma Anonify</DialogDescription>
           </DialogHeader>
           <div className="overflow-hidden rounded-xl bg-black">
             {demoOpen && (
-              <video src={demoVideo.url} className="h-auto w-full" controls autoPlay playsInline />
+              <iframe
+                src="https://drive.google.com/file/d/1mX99bWr-LH0qyn2anBFsb5fK166BY22D/preview"
+                title="Vídeo de apresentação da Anonify"
+                className="block aspect-video w-full border-0"
+                allow="fullscreen"
+                allowFullScreen
+              />
             )}
           </div>
         </DialogContent>
