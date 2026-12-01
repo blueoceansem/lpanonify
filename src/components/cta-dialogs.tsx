@@ -1,4 +1,3 @@
-import { PresentationVideo } from "@/components/presentation-video";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -13,7 +12,6 @@ import { leadSchema, submitLead } from "@/lib/leads.functions";
 
 type CTAContextValue = {
   openForm: () => void;
-  openDemo: () => void;
 };
 
 const CTAContext = createContext<CTAContextValue | null>(null);
@@ -168,12 +166,9 @@ function LeadForm({ onDone }: { onDone: () => void }) {
 
 export function CTAProvider({ children }: { children: ReactNode }) {
   const [formOpen, setFormOpen] = useState(false);
-  const [demoOpen, setDemoOpen] = useState(false);
 
   return (
-    <CTAContext.Provider
-      value={{ openForm: () => setFormOpen(true), openDemo: () => setDemoOpen(true) }}
-    >
+    <CTAContext.Provider value={{ openForm: () => setFormOpen(true) }}>
       {children}
 
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
@@ -187,18 +182,6 @@ export function CTAProvider({ children }: { children: ReactNode }) {
             </DialogDescription>
           </DialogHeader>
           <LeadForm onDone={() => setFormOpen(false)} />
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={demoOpen} onOpenChange={setDemoOpen}>
-        <DialogContent className="max-w-4xl border-border/70 bg-surface/95 p-3 pt-10 backdrop-blur-xl sm:p-4 sm:pt-10">
-          <DialogHeader className="sr-only">
-            <DialogTitle>Vídeo de apresentação da Anonify</DialogTitle>
-            <DialogDescription>Conheça a plataforma Anonify</DialogDescription>
-          </DialogHeader>
-          <div className="overflow-hidden rounded-xl bg-black">
-            {demoOpen && <PresentationVideo />}
-          </div>
         </DialogContent>
       </Dialog>
     </CTAContext.Provider>

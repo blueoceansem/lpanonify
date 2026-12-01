@@ -17,7 +17,6 @@ import {
   Zap,
   FolderKanban,
   ChevronDown,
-  PlayCircle,
 } from "lucide-react";
 import { Reveal } from "@/hooks/use-reveal";
 import { CTAProvider, useCTA } from "@/components/cta-dialogs";
@@ -71,22 +70,8 @@ function CTAButton({
   );
 }
 
-function DemoButton({ className = "" }: { className?: string }) {
-  const { openDemo } = useCTA();
-  return (
-    <button
-      type="button"
-      onClick={openDemo}
-      className={`group inline-flex items-center justify-center gap-2.5 rounded-xl border border-primary/40 bg-primary/10 px-8 py-4 text-sm font-semibold tracking-wide text-foreground uppercase transition-colors duration-300 hover:border-primary/70 hover:bg-primary/20 ${className}`}
-    >
-      <PlayCircle className="size-5 text-brand-glow transition-transform duration-300 group-hover:scale-110" />
-      ver demonstração
-    </button>
-  );
-}
-
 function Navbar() {
-  const { openForm, openDemo } = useCTA();
+  const { openForm } = useCTA();
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/70 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
@@ -108,14 +93,6 @@ function Navbar() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={openDemo}
-            className="hidden items-center gap-2 rounded-lg border border-primary/40 px-4 py-2.5 text-xs font-semibold tracking-wide text-foreground uppercase transition-colors hover:bg-primary/15 sm:inline-flex"
-          >
-            <PlayCircle className="size-4 text-brand-glow" />
-            Ver demo
-          </button>
           <button
             type="button"
             onClick={openForm}
@@ -164,10 +141,7 @@ function Hero() {
 
         <Reveal delay={360}>
           <div className="mt-10 flex flex-col items-center gap-5">
-            <div className="flex flex-col items-center gap-4 sm:flex-row">
-              <CTAButton className="animate-glow-pulse">criar meu canal de denúncias</CTAButton>
-              <DemoButton />
-            </div>
+            <CTAButton className="animate-glow-pulse">criar meu canal de denúncias</CTAButton>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground sm:text-sm">
               <span className="inline-flex items-center gap-2">
                 <Zap className="size-4 text-brand-glow" /> Ativação em poucos minutos
@@ -534,12 +508,9 @@ function FinalCTA() {
         </Reveal>
         <Reveal delay={420}>
           <div className="mt-10">
-            <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <CTAButton className="animate-glow-pulse px-10 py-5 text-base">
-                CRIAR MEU CANAL DE DENÚNCIAS
-              </CTAButton>
-              <DemoButton className="px-10 py-5 text-base" />
-            </div>
+            <CTAButton className="animate-glow-pulse px-10 py-5 text-base">
+              CRIAR MEU CANAL DE DENÚNCIAS
+            </CTAButton>
           </div>
         </Reveal>
       </div>
