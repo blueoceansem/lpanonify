@@ -1,3 +1,4 @@
+import { PresentationVideo } from "@/components/presentation-video";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -196,15 +197,7 @@ export function CTAProvider({ children }: { children: ReactNode }) {
             <DialogDescription>Conheça a plataforma Anonify</DialogDescription>
           </DialogHeader>
           <div className="overflow-hidden rounded-xl bg-black">
-            {demoOpen && (
-              <iframe
-                src="https://drive.google.com/file/d/1mX99bWr-LH0qyn2anBFsb5fK166BY22D/preview"
-                title="Vídeo de apresentação da Anonify"
-                className="block aspect-video w-full border-0"
-                allow="fullscreen"
-                allowFullScreen
-              />
-            )}
+            {demoOpen && <PresentationVideo />}
           </div>
         </DialogContent>
       </Dialog>

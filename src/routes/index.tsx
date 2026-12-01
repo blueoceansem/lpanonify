@@ -22,7 +22,7 @@ import {
 import { Reveal } from "@/hooks/use-reveal";
 import { CTAProvider, useCTA } from "@/components/cta-dialogs";
 import logoWhite from "@/assets/logo-white.svg.asset.json";
-import dashboardHome from "@/assets/dashboard-home.png.asset.json";
+import { PresentationVideo } from "@/components/presentation-video";
 import dashboardDenuncias from "@/assets/dashboard-denuncias.png.asset.json";
 import dashboardEmpresa from "@/assets/dashboard-empresa.png.asset.json";
 
@@ -184,19 +184,9 @@ function Hero() {
           </div>
         </Reveal>
 
-        <Reveal variant="scale" delay={480} className="relative mt-16">
-          <div className="animate-float">
-            <div className="screenshot-frame mx-auto max-w-4xl overflow-hidden rounded-2xl bg-surface">
-              <img
-                src={dashboardHome.url}
-                alt="Dashboard da Anonify com resumo e lista de denúncias"
-                className="w-full"
-                loading="eager"
-              />
-            </div>
-          </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
-        </Reveal>
+        <div className="screenshot-frame mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl bg-black sm:mt-12">
+          <PresentationVideo />
+        </div>
 
         <div className="mt-10 flex justify-center text-muted-foreground">
           <ChevronDown className="size-5 animate-bounce-soft" />
